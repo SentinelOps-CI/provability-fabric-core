@@ -6,6 +6,7 @@ import PFCore.Event
 import PFCore.Trace
 import PFCore.EventKind
 import PFCore.Handoff
+import PFCore.RewardBinding
 
 /-!
 # PFCore.Soundness
@@ -16,7 +17,7 @@ Central soundness theorems for deciders.
 Boolean deciders agree with their Prop counterparts.
 
 ## Trusted use
-Runtime `check-trace` may use deciders when soundness theorems apply.
+Runtime `check-trace` / `check-reward-binding` may use deciders when soundness theorems apply.
 
 ## Does not imply
 Correctness of JSON parsing, hash chains, or external enforcement.
@@ -59,5 +60,25 @@ theorem traceSafeD_soundness (tr : Trace) :
 theorem handoffSafeD_soundness (h : Handoff) :
     handoffSafeD h = true ↔ HandoffSafe h :=
   handoffSafeD_sound h
+
+theorem rewardBoundToTraceD_soundness (i : RewardBindingInput) :
+    rewardBoundToTraceD i = true ↔ RewardBoundToTrace i :=
+  rewardBoundToTraceD_sound i
+
+theorem verifierConfigurationPinnedD_soundness (i : RewardBindingInput) :
+    verifierConfigurationPinnedD i = true ↔ VerifierConfigurationPinned i :=
+  verifierConfigurationPinnedD_sound i
+
+theorem evidenceChainClosedD_soundness (i : RewardBindingInput) :
+    evidenceChainClosedD i = true ↔ EvidenceChainClosed i :=
+  evidenceChainClosedD_sound i
+
+theorem rewardIssuerAuthorizedD_soundness (i : RewardBindingInput) :
+    rewardIssuerAuthorizedD i = true ↔ RewardIssuerAuthorized i :=
+  rewardIssuerAuthorizedD_sound i
+
+theorem reward_binding_safe_sound (i : RewardBindingInput) :
+    rewardBindingSafeD i = true ↔ RewardBindingSafe i :=
+  rewardBindingSafeD_sound i
 
 end PFCore
