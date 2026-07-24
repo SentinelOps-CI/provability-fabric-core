@@ -1,0 +1,15 @@
+{
+  "authority_id": "auth-1",
+  "authorized_issuers": [
+    {
+      "principal_id": "issuer-1",
+      "tenant_id": "tenant-lab"
+    }
+  ],
+  "claim_class": "reward_binding",
+  "environment_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "revoked": false,
+  "schema_version": "pcs.authority_record.v0",
+  "valid_from": 100,
+  "valid_until": 200
+}
