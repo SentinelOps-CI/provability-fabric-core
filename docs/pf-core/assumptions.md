@@ -41,3 +41,19 @@ When a handoff is marked allowed, the recipient principal is modeled in the same
 ## A10 — Clock and ordering
 
 Trace order matches emission order. PF-Core does not reorder events or prove temporal causality.
+
+## A11 — Digest identity (reward binding)
+
+Digest equality in the normalized reward-binding model is treated as cryptographic identity under SHA-256 collision resistance. Operators trust that distinct artifacts do not collide. Lean theorems take A11 as a hypothesis; they never prove collision resistance.
+
+## A12 — Artifact-root / catalog fidelity
+
+Trusted catalog and `--artifact-root` contents match declared digests supplied to the adapter. PF-Core checks equality of digests and closure flags; it does not prove the operator populated the root correctly.
+
+## A13 — Trust-root pins
+
+`trusted_keys` / trust-registry pins used by the untrusted PCS reward-binding adapter are organizationally correct. Key distribution is out of the Lean TCB.
+
+## A14 — Authority validity bits
+
+Authority records’ validity window and revocation bits are correctly supplied by the adapter after integrity verification. Lean predicates consume these bits as typed facts.
