@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pf-core.reward_binding_input.v0",
+  "title": "PF-Core Reward Binding Input",
+  "description": "Normalized, PCS-layout-independent input for reward-binding predicates. Populated by untrusted adapters under A11–A14.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "trace_digest",
+    "reward_trace_digest",
+    "reward_evidence_digest",
+    "environment_profile_digest",
+    "verifier_profile_digests",
+    "verification_result_digests",
+    "verifier_profiles",
+    "verification_bindings",
+    "issuer",
+    "authority",
+    "lifecycle",
+    "artifact_closure"
+  ],
+  "properties": {
+    "schema_version": { "const": "pf-core.reward_binding_input.v0" },
+    "trace_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "reward_trace_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "reward_evidence_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "environment_profile_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "verifier_profile_digests": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    },
+    "verification_result_digests": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    },
+    "verifier_profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile_id", "config_digest"],
+        "properties": {
+          "profile_id": { "type": "string", "minLength": 1 },
+          "config_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "verification_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["result_digest", "profile_id", "config_digest"],
+        "properties": {
+          "result_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "profile_id": { "type": "string", "minLength": 1 },
+          "config_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principal_id", "tenant_id"],
+      "properties": {
+        "principal_id": { "type": "string", "minLength": 1 },
+        "tenant_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_ref",
+        "digest",
+        "valid_from",
+        "valid_until",
+        "revoked",
+        "claim_class",
+        "environment_digest",
+        "authorized_issuers"
+      ],
+      "properties": {
+        "authority_ref": { "type": "string", "minLength": 1 },
+        "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "valid_from": { "type": "integer", "minimum": 0 },
+        "valid_until": { "type": "integer", "minimum": 0 },
+        "revoked": { "type": "boolean" },
+        "claim_class": { "type": "string", "minLength": 1 },
+        "environment_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "authorized_issuers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["principal_id", "tenant_id"],
+            "properties": {
+              "principal_id": { "type": "string", "minLength": 1 },
+              "tenant_id": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issued_at", "stale", "required_claim_class"],
+      "properties": {
+        "issued_at": { "type": "integer", "minimum": 0 },
+        "stale": { "type": "boolean" },
+        "required_claim_class": { "type": "string", "minLength": 1 }
+      }
+    },
+    "artifact_closure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["closed", "integrity_ok", "classes_ok", "refs"],
+      "properties": {
+        "closed": { "type": "boolean" },
+        "integrity_ok": { "type": "boolean" },
+        "classes_ok": { "type": "boolean" },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "class", "digest"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "class": { "type": "string", "minLength": 1 },
+              "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "artifact_closure": {
+    "classes_ok": true,
+    "closed": true,
+    "integrity_ok": true,
+    "refs": [
+      {
+        "class": "environment_profile",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "id": "env-1"
+      }
+    ]
+  },
+  "authority": {
+    "authority_ref": "auth-1",
+    "authorized_issuers": [
+      {
+        "principal_id": "issuer-1",
+        "tenant_id": "tenant-lab"
+      }
+    ],
+    "claim_class": "reward_binding",
+    "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "environment_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "revoked": false,
+    "valid_from": 100,
+    "valid_until": 200
+  },
+  "environment_profile_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "expected_error": "RewardBoundToTrace",
+  "issuer": {
+    "principal_id": "issuer-1",
+    "tenant_id": "tenant-lab"
+  },
+  "lifecycle": {
+    "issued_at": 150,
+    "required_claim_class": "reward_binding",
+    "stale": false
+  },
+  "must_fail_at": "reward_binding_decider",
+  "reward_evidence_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "reward_trace_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "schema_version": "pf-core.reward_binding_input.v0",
+  "trace_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "verification_bindings": [
+    {
+      "config_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "profile_id": "vp-1",
+      "result_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "verification_result_digests": [
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "verifier_profile_digests": [
+    "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  ],
+  "verifier_profiles": [
+    {
+      "config_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "profile_id": "vp-1"
+    }
+  ]
+}

@@ -46,6 +46,17 @@ def _validate_valid(path: Path, registry) -> None:
         pass
     elif kind == "certificate":
         pass
+    elif kind == "reward_binding_input":
+        from pf_core.reward_binding import decide_reward_binding
+
+        decision = decide_reward_binding(data)
+        if not decision.get("binding_safe"):
+            raise PFCoreError(
+                "RewardBindingNotSafe",
+                f"valid reward binding fixture not safe: {path.name}",
+            )
+    elif kind in {"reward_binding_decision", "reward_binding_certificate"}:
+        pass
     elif kind == "runtime_observation":
         event = compile_observation(data)
         validate_object(event, registry)
@@ -102,6 +113,24 @@ def _validate_invalid(path: Path, registry) -> None:
                         "FixtureError",
                         f"{path.name}: expected {expected}, got {exc.code}",
                     ) from exc
+            return
+
+        if must_fail_at == "reward_binding_decider":
+            from pf_core.reward_binding import decide_reward_binding
+
+            data.pop("expected_error", None)
+            decision = decide_reward_binding(data)
+            if decision.get("binding_safe"):
+                raise PFCoreError("FixtureError", f"expected failure but passed: {path.name}")
+            # Map outcome to expected error code string for fixture gate.
+            code = "RewardBindingNotSafe"
+            if expected != code and expected not in decision.get("failed_predicates", []):
+                if expected != decision.get("outcome"):
+                    raise PFCoreError(
+                        "FixtureError",
+                        f"{path.name}: expected {expected}, got outcome={decision.get('outcome')} "
+                        f"failed={decision.get('failed_predicates')}",
+                    )
             return
 
         if must_fail_at == "runtime_to_trace":
