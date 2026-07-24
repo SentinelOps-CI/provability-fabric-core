@@ -29,7 +29,10 @@ Inventory of pinned JSON schemas. **v1-primary** artifacts are normative for the
 |--------|---------|--------|
 | `event.schema.json` | `pf-core.event.v0` | legacy reference only |
 | `trace.schema.json` | `pf-core.trace.v0` | active — ordered `events[]` (v1 items) + `trace_hash` |
-| `certificate.schema.json` | `pf-core.certificate.v0` | active — binds `trace_hash` + `contract_hash` |
+| `certificate.schema.json` | `pf-core.certificate.v0` | active — binds `trace_hash` + `contract_hash` (**frozen**) |
+| `reward_binding_input.schema.json` | `pf-core.reward_binding_input.v0` | active — normalized reward-binding input |
+| `reward_binding_decision.schema.json` | `pf-core.reward_binding_decision.v0` | active — multi-outcome decision |
+| `reward_binding_certificate.schema.json` | `pf-core.reward_binding_certificate.v0` | active — reward-binding evidence pointer |
 
 ## Policy and adapter
 

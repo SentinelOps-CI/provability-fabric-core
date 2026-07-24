@@ -59,10 +59,22 @@ One-page index of proved theorems, what they justify, and what they do not.
 
 ## Soundness hub (`Soundness.lean`)
 
-Aggregates decider soundness theorems for principals, capabilities, effects, actions, events, traces, and handoffs. Does not prove adapter catalogs, hash chains, or external honesty.
+Aggregates decider soundness theorems for principals, capabilities, effects, actions, events, traces, handoffs, and reward-binding predicates. Does not prove adapter catalogs, hash chains, or external honesty.
 
 ## Certificate (`Certificate.lean`)
 
 | Theorem | Justifies | Does not imply |
 |---------|-----------|----------------|
 | `certificate_safe_sound` | Certificate `safe` bit matches `TraceSafe` | Downstream acceptance without verifier policy |
+
+## Reward binding (`RewardBinding.lean`, `RewardBindingCertificate.lean`)
+
+| Theorem | Justifies | Does not imply |
+|---------|-----------|----------------|
+| `rewardBoundToTraceD_sound` | Trace digest equality decider | Objective reward correctness |
+| `verifierConfigurationPinnedD_sound` | Verifier profile pin decider | Verifier accuracy |
+| `evidenceChainClosedD_sound` | Artifact closure decider | Catalog completeness beyond A12 |
+| `rewardIssuerAuthorizedD_sound` | Issuer/authority window decider | Trust-root distribution (A13) |
+| `rewardBindingSafeD_sound` / `reward_binding_safe_sound` | Composite binding safety | RL/judge objective endorsement |
+| `reward_binding_certificate_safe_sound` | Certificate `bindingSafe` matches composite | Downstream acceptance |
+| `evidence_chain_refs_extend_preserves_closed` | Adding refs cannot open a closed chain under fixed flags | Flag flips / revocation monotonicity |

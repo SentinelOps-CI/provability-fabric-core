@@ -1,0 +1,31 @@
+{
+  "authority_ref": {
+    "digest": "530a92ae8b91bc89276183fb6f43bf03fe274985776e53e07960b51dbb655006",
+    "id": "auth-1"
+  },
+  "claim_class": "reward_binding",
+  "envelope_id": "rew-1",
+  "environment_profile_ref": {
+    "digest": "889a85d80dc564d8d839626cd6cdc8e36269059a1a7b2972d22a632677c9e08e",
+    "id": "env-1"
+  },
+  "integrity": {
+    "alg": "sha256",
+    "digest": "1d5c8803f8742d43b43183f188eeb4ca0269762ba07878a8b83a70fff9f4c1b3",
+    "key_id": "org-root-1"
+  },
+  "issued_at": 150,
+  "issuer": {
+    "principal_id": "issuer-1",
+    "tenant_id": "tenant-lab"
+  },
+  "schema_version": "pcs.reward_evidence_envelope.v999",
+  "stale": false,
+  "trace_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "verifier_result_refs": [
+    {
+      "digest": "7d677412669d2d5660586071b8ece0dc1495d346a9b0991ed564ef71aef45172",
+      "id": "vr-1"
+    }
+  ]
+}

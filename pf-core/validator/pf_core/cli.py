@@ -16,6 +16,11 @@ from pf_core.deciders import event_safe, handoff_safe, trace_safe
 from pf_core.emitter import emit_artifacts, emit_certificate
 from pf_core.errors import PFCoreError
 from pf_core.hash_chain import validate_hash_chain, validate_trace_hashes
+from pf_core.reward_binding import decide_reward_binding
+from pf_core.reward_binding_emit import (
+    emit_reward_binding_certificate,
+    replay_reward_binding_certificate,
+)
 from pf_core.schemas import load_registry, validate_object, validate_schema_files
 
 
@@ -193,6 +198,81 @@ def cmd_validate_handoff(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_check_reward_binding(args: argparse.Namespace) -> int:
+    # Adapter is untrusted; import lazily so trusted-only installs still load cli.
+    from adapters.pcs.reward_binding_adapter import adapt_reward_binding_files
+
+    pcs_schemas = (
+        Path(args.pcs_schemas)
+        if args.pcs_schemas
+        else Path("adapters/pcs/schemas")
+    )
+    binding_input, mapping_report = adapt_reward_binding_files(
+        trace_path=Path(args.trace),
+        reward_path=Path(args.reward_evidence),
+        artifact_root=Path(args.artifact_root),
+        trust_registry_path=Path(args.trust_registry),
+        pcs_schemas_dir=pcs_schemas,
+    )
+    registry = load_registry(Path(args.schemas))
+    validate_object(binding_input, registry)
+    decision = decide_reward_binding(binding_input)
+    result = {
+        "decision": decision,
+        "mapping_report": mapping_report,
+        "binding_input": binding_input,
+    }
+    out = Path(args.output) if args.output else None
+    if out:
+        out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"OK: wrote reward-binding check to {out}")
+    else:
+        _emit(result)
+    if not decision.get("binding_safe"):
+        raise PFCoreError(
+            "RewardBindingNotSafe",
+            f"outcome={decision.get('outcome')} failed={decision.get('failed_predicates')}",
+        )
+    return 0
+
+
+def cmd_emit_reward_binding_certificate(args: argparse.Namespace) -> int:
+    registry = load_registry(Path(args.schemas))
+    binding_input = _load_json(Path(args.input))
+    validate_object(binding_input, registry)
+    cert = emit_reward_binding_certificate(
+        binding_input,
+        source_commit=args.source_commit or "unknown",
+    )
+    validate_object(cert, registry)
+    out = Path(args.output) if args.output else None
+    if out:
+        out.write_text(json.dumps(cert, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"OK: wrote reward-binding certificate to {out}")
+    else:
+        _emit(cert)
+    return 0
+
+
+def cmd_replay_reward_binding(args: argparse.Namespace) -> int:
+    registry = load_registry(Path(args.schemas))
+    certificate = _load_json(Path(args.certificate))
+    binding_input = _load_json(Path(args.input))
+    validate_object(certificate, registry)
+    validate_object(binding_input, registry)
+    # artifact-root reserved for future re-resolve; replay currently re-checks
+    # normalized input digests against the certificate (fail closed on tamper).
+    _ = args.artifact_root
+    result = replay_reward_binding_certificate(
+        certificate,
+        binding_input,
+        schemas_dir=Path(args.schemas),
+    )
+    _emit(result)
+    print("OK: reward-binding certificate replayed")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="pf")
     sub = parser.add_subparsers(dest="group", required=True)
@@ -271,6 +351,43 @@ def build_parser() -> argparse.ArgumentParser:
     add_common(p)
     p.add_argument("--file", required=True)
     p.set_defaults(func=cmd_validate_handoff)
+
+    p = core_sub.add_parser(
+        "check-reward-binding",
+        help="adapter+decider check for reward binding (offline)",
+    )
+    add_common(p)
+    p.add_argument("--trace", required=True, help="PF-Core trace JSON")
+    p.add_argument("--reward-evidence", required=True, help="PCS reward evidence JSON")
+    p.add_argument("--artifact-root", required=True, help="directory of artifact JSON files")
+    p.add_argument("--trust-registry", required=True, help="trusted_keys.json")
+    p.add_argument("--pcs-schemas", help="mirrored PCS schemas directory")
+    p.add_argument("--output", help="write full check result JSON")
+    p.set_defaults(func=cmd_check_reward_binding)
+
+    p = core_sub.add_parser(
+        "emit-reward-binding-certificate",
+        help="emit reward_binding_certificate.v0 from normalized input",
+    )
+    add_common(p)
+    p.add_argument("--input", required=True, help="normalized RewardBindingInput JSON")
+    p.add_argument("--output", help="write certificate JSON")
+    p.add_argument("--source-commit", help="source commit pin recorded on certificate")
+    p.set_defaults(func=cmd_emit_reward_binding_certificate)
+
+    p = core_sub.add_parser(
+        "replay-reward-binding",
+        help="replay reward-binding certificate against normalized input",
+    )
+    add_common(p)
+    p.add_argument("--certificate", required=True)
+    p.add_argument("--input", required=True, help="normalized RewardBindingInput JSON")
+    p.add_argument(
+        "--artifact-root",
+        default=".",
+        help="artifact root (reserved; replay uses normalized input digests)",
+    )
+    p.set_defaults(func=cmd_replay_reward_binding)
 
     return parser
 

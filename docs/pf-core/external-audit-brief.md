@@ -29,16 +29,17 @@ PF-Core is the **trusted kernel** for proof-carrying agentic action traces in th
 | `Assumption.lean`, `ClaimClassification.lean` | Assumption records, T1–T5 |
 | `Soundness.lean` | Decider soundness bundle |
 | `Examples.lean`, `Replay.lean` | Checked examples, golden Lean replay |
+| `RewardBinding.lean`, `RewardBindingCertificate.lean`, `RewardBindingReplay.lean` | Reward-binding predicates, certificate, goldens |
 
 **Scan policy:** no `sorry`, `admit`, `axiom`, or `unsafe` in trusted Lean.
 
 ### Schemas (`pf-core/schemas/`)
 
-v0 legacy + v1 primary: `principal`, `action`, `handoff`, `runtime_observation`, `event.v1`, etc. **v1-primary** is normative for trusted golden path (`schema-map.md`).
+v0 legacy + v1 primary: `principal`, `action`, `handoff`, `runtime_observation`, `event.v1`, etc. **v1-primary** is normative for trusted golden path (`schema-map.md`). Reward binding: `reward_binding_input|decision|certificate.v0` (parallel; `certificate.v0` frozen).
 
 ### Validator (`pf-core/validator/pf_core/`)
 
-`compile.py`, `deciders.py`, `hash_chain.py`, `schemas.py`, `cli.py`, `emitter.py`, `audit.py`
+`compile.py`, `deciders.py`, `reward_binding.py`, `reward_binding_emit.py`, `hash_chain.py`, `schemas.py`, `cli.py`, `emitter.py`, `audit.py`
 
 ### Untrusted (explicitly excluded from TCB)
 
@@ -126,7 +127,7 @@ From `pf-core/docs/threat-model.md`:
 | provability-fabric | `a567c8d` |
 | pcs-core | `v0.1.0` / `280bbea` |
 | post-incident-proofs | `d5f3051` |
-| provability-fabric-core | **`pf-core-v0.6.0`** |
+| provability-fabric-core | **`pf-core-v0.7.0`** |
 
 See `docs/pf-core/extraction-log.md` for file-by-file classification.
 

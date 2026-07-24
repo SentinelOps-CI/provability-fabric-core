@@ -1,0 +1,8 @@
+{
+  "config_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "profile_id": "vp-1",
+  "rubric": "r1",
+  "schema_version": "pcs.verifier_profile.v0",
+  "status": "active",
+  "suite": "basic"
+}

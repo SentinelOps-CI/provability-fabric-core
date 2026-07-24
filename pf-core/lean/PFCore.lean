@@ -15,6 +15,9 @@ import PFCore.Composition
 import PFCore.Handoff
 import PFCore.Replay
 import PFCore.Certificate
+import PFCore.RewardBinding
+import PFCore.RewardBindingCertificate
+import PFCore.RewardBindingReplay
 import PFCore.RuntimeObservation
 import PFCore.Assumption
 import PFCore.ClaimClassification

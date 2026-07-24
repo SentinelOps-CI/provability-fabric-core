@@ -30,8 +30,11 @@ This document partitions PF-Core into four zones. Artifacts in the **Trusted** z
 - `Composition.lean` — trace append safety
 - `Handoff.lean` — `HandoffSafe`, `handoff_does_not_expand_authority`
 - `Certificate.lean` — certificate structure and `certificate_safe_sound`
+- `RewardBinding.lean` — normalized reward-binding model and predicates (parallel to TraceSafe)
+- `RewardBindingCertificate.lean` — reward-binding certificate structure
+- `RewardBindingReplay.lean` — hand-encoded golden vectors (no JSON I/O)
 - `RuntimeObservation.lean` — observation types
-- `Assumption.lean` — numbered assumption records
+- `Assumption.lean` — numbered assumption records (A1–A14)
 - `ClaimClassification.lean` — T1–T5 claim categories
 - `Soundness.lean` — decider soundness theorems
 - `Examples.lean` — checked examples
@@ -53,7 +56,10 @@ This document partitions PF-Core into four zones. Artifacts in the **Trusted** z
 - `contract.schema.json` — `pf-core.contract.v0`
 - `handoff.schema.json` — `pf-core.handoff.v0`
 - `handoff.v1.schema.json` — `pf-core.handoff.v1`
-- `certificate.schema.json` — `pf-core.certificate.v0`
+- `certificate.schema.json` — `pf-core.certificate.v0` (**frozen**; do not mutate for reward binding)
+- `reward_binding_input.schema.json` — `pf-core.reward_binding_input.v0`
+- `reward_binding_decision.schema.json` — `pf-core.reward_binding_decision.v0`
+- `reward_binding_certificate.schema.json` — `pf-core.reward_binding_certificate.v0`
 - `runtime_observation.schema.json` — `pf-core.runtime_observation.v0`
 - `runtime_observation.v1.schema.json` — `pf-core.runtime_observation.v1`
 - `claim_classification.schema.json` — `pf-core.claim_classification.v0`
@@ -72,14 +78,17 @@ Documented in `pf-core/docs/certificate-semantics.md`:
 - `compile.py` — deterministic `compile-observation`
 - `hash_chain.py` — `event_hash` / `previous_event_hash` / `trace_hash` validation
 - `deciders.py` — executable safety deciders mirroring Lean
+- `reward_binding.py` — reward-binding predicates and multi-outcome decider
+- `reward_binding_emit.py` — reward-binding certificate emit / replay
 - `contracts.py` — contract satisfaction deciders
 - `schemas.py` — JSON Schema loading and validation
-- `cli.py` — `pf core` commands
+- `cli.py` — `pf core` commands (incl. reward-binding check/emit/replay)
 - `emitter.py` — full adapter artifact emission
 - `audit_line.py` — `audit.jsonl` line format
 - `event_kind.py` — v1 event kind parsing
 - `audit.py` — trusted-boundary audit for CI
 - `errors.py` — typed compiler/validator errors
+- `bundle_verify.py` — five-file bundle verifier
 
 ### Example fixtures (`pf-core/examples/`)
 
@@ -96,6 +105,8 @@ Documented in `pf-core/docs/certificate-semantics.md`:
 - `docs/pf-core/tutorial.md`
 - `docs/pf-core/ecosystem-inventory.md`
 - `docs/pf-core/acceptance.md`
+- `docs/pf-core/adrs/` — architecture decision records (ADR-001 reward-binding ownership)
+- `docs/pf-core/pf-va-00-baseline.md` — reward-binding baseline pins
 - `pf-core/docs/formal-model.md`
 - `pf-core/docs/threat-model.md`
 - `pf-core/docs/examples.md`
@@ -125,7 +136,7 @@ CI fails on catalog drift: `export_catalog.py` output must match Lean (`test_cat
 ### Untrusted adapters (`adapters/`)
 
 - `adapters/provability-fabric/` — sidecar normalize, catalog export, Policy.lean reference
-- `adapters/pcs/` — LabTrust replay, PCS hash vector parity tests
+- `adapters/pcs/` — LabTrust replay, PCS hash vector parity tests, reward-binding adapter + mirrored PCS schemas (not in TCB)
 - `adapters/post_incident_proofs/` — forensic cross-check documentation
 
 ### Lean imports (allowlisted)
@@ -150,10 +161,13 @@ PF-Core trusted Lean files import only Mathlib-free standard library modules and
 | `Composition.lean` | `Trace`, `Contract` |
 | `StatefulContract.lean` | `Contract` |
 | `Certificate.lean` | `Trace` |
+| `RewardBinding.lean` | `Basic` |
+| `RewardBindingCertificate.lean` | `RewardBinding` |
+| `RewardBindingReplay.lean` | `RewardBinding` |
 | `RuntimeObservation.lean` | `Basic`, `Principal`, `Capability`, `Effect`, `Decision`, `Event` |
 | `Assumption.lean` | `Basic` |
 | `ClaimClassification.lean` | `Basic` |
-| `Soundness.lean` | `Principal` … `Handoff` (decider soundness bundle) |
+| `Soundness.lean` | `Principal` … `Handoff`, `RewardBinding` (decider soundness bundle) |
 | `Replay.lean` | `Examples`, `Trace` |
 
 Toolchain: `pf-core/lean/lean-toolchain` (via elan). `set_option autoImplicit false` in `lakefile.lean`.
@@ -184,3 +198,5 @@ Toolchain: `pf-core/lean/lean-toolchain` (via elan). `set_option autoImplicit fa
 - Lab release gates or MCP audits cover all attack surfaces
 - Certificate acceptance by downstream verifiers without their own policy
 - Completeness of effect/capability enumeration vs production tools
+- Reward binding implies objective correctness, verifier accuracy, or environment fidelity
+- Adapter mapping or trust-key distribution correctness beyond A11–A14

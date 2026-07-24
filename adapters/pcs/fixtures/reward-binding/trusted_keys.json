@@ -1,0 +1,10 @@
+{
+  "schema_version": "pcs.trusted_keys.v0",
+  "keys": [
+    {
+      "key_id": "org-root-1",
+      "alg": "sha256",
+      "public_pin": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  ]
+}

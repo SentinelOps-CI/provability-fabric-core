@@ -58,4 +58,22 @@ Wire certificates (`pf-core.certificate.v0`) include `schema_version`, `checker_
 ## Non-claims
 
 - Certificate does not prove external execution or PCS bundle validity.
-- Forbidden certificate text: "This agent is safe", "This tool is secure", "This workflow is verified".
+- Certificate does not prove OS enforcement of denials.
+
+## Reward-binding certificates (`pf-core.reward_binding_certificate.v0`)
+
+Independent of `pf-core.certificate.v0` (frozen). Fields bind digests, issuer, authority ref, per-predicate results, `binding_safe`, assumptions (incl. A11–A14), checker pins, proof ref, source commit, and integrity envelope. Only outcome `safe` may set `binding_safe: true`.
+
+```bash
+pf core emit-reward-binding-certificate \
+  --input pf-core/examples/valid/reward_binding_safe_input.json \
+  --out /tmp/reward_binding_certificate.json
+
+pf core replay-reward-binding \
+  --certificate /tmp/reward_binding_certificate.json \
+  --input pf-core/examples/valid/reward_binding_safe_input.json
+```
+
+Lean proves `reward_binding_certificate_safe_sound`. Replay re-runs the decider and checks the integrity envelope (fail closed on tamper).
+
+Forbidden certificate text (emitters): "This agent is safe", "This tool is secure", "This workflow is verified", plus reward overclaim phrases listed in `reward_binding_emit.py`.

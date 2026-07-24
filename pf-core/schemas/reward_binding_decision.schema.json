@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pf-core.reward_binding_decision.v0",
+  "title": "PF-Core Reward Binding Decision",
+  "description": "Multi-outcome reward-binding decision with reason codes and failed predicate ids. Only outcome safe may set binding_safe true on a certificate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "outcome",
+    "binding_safe",
+    "reason_codes",
+    "failed_predicates",
+    "predicate_results"
+  ],
+  "properties": {
+    "schema_version": { "const": "pf-core.reward_binding_decision.v0" },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "safe",
+        "unsafe",
+        "indeterminate_invalid_input",
+        "indeterminate_missing_reference",
+        "indeterminate_untrusted_artifact",
+        "indeterminate_unsupported_version"
+      ]
+    },
+    "binding_safe": { "type": "boolean" },
+    "reason_codes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "failed_predicates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "RewardBoundToTrace",
+          "VerifierConfigurationPinned",
+          "EvidenceChainClosed",
+          "RewardIssuerAuthorized"
+        ]
+      }
+    },
+    "predicate_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "RewardBoundToTrace",
+        "VerifierConfigurationPinned",
+        "EvidenceChainClosed",
+        "RewardIssuerAuthorized"
+      ],
+      "properties": {
+        "RewardBoundToTrace": { "type": "boolean" },
+        "VerifierConfigurationPinned": { "type": "boolean" },
+        "EvidenceChainClosed": { "type": "boolean" },
+        "RewardIssuerAuthorized": { "type": "boolean" }
+      }
+    }
+  }
+}

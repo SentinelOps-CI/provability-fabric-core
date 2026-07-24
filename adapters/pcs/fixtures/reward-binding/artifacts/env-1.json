@@ -1,0 +1,6 @@
+{
+  "description": "lab env",
+  "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "profile_id": "env-1",
+  "schema_version": "pcs.environment_profile.v0"
+}
