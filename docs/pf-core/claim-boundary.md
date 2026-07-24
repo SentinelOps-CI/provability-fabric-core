@@ -67,8 +67,10 @@ Claims about PF-Core must use classification categories below. CI `audit-boundar
 - PF-Core checks that allowed events satisfy declared action predicates.
 - PF-Core validates runtime observations against pinned schemas.
 - PF-Core links runtime evidence to formal trace artifacts.
+- Under declared schema, integrity, catalog, and trust-root assumptions, the reward-binding decider establishes that a declared reward references this trace, these verifier profiles and results, this environment profile, and an authorized issuer.
 - PF-Core does not prove semantic correctness of LLM outputs.
 - PF-Core does not prove external tools are honest.
+- PF-Core does not prove objective correctness, verifier accuracy, or environment fidelity of rewards.
 
 ## Forbidden without T1–T4 backing
 
@@ -82,6 +84,10 @@ Claims about PF-Core must use classification categories below. CI `audit-boundar
 - "PF-Core proves the runtime is secure"
 - "PF-Core proves non-interference for the whole platform"
 - "PF-Core proves all Provability Fabric claims"
+- "safe reward", "verified objective", "reward proves correct objective"
+- "PF-Core proves reward correctness"
+- "PF-Core verifies the objective"
+- "provably optimal reward"
 
 ## Mapping claims to evidence
 
