@@ -18,14 +18,20 @@
 | Schema injection | `additionalProperties: false` | T2 |
 | Ambiguous effect mapping | `AmbiguousMapping` error | T4 |
 | Hash tampering | `InvalidHash` chain check | T4 |
+| Substituted reward trace | `RewardBoundToTrace` | T1 + T4 |
+| Verifier config swap | `VerifierConfigurationPinned` | T1 + T4 |
+| Broken artifact chain | `EvidenceChainClosed` | T1 + T4 |
+| Revoked / wrong-tenant issuer | `RewardIssuerAuthorized` | T1 + T4 |
 
 ## Out of scope attacks
 
 - OS sandbox escape
 - LLM prompt injection leading to unlogged actions
-- Collisions in SHA-256 (assumed in A2)
+- Collisions in SHA-256 (assumed in A2 / A11)
 - Recipient misuse after safe handoff
 - Forged organizational tenant labels (A3)
+- Reward objective gaming / verifier false-acceptance (external)
+- Malicious trust-root distribution (A13 organizational)
 
 ## MCP sidecar
 
