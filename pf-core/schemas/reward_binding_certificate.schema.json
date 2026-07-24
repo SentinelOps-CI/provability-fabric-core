@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pf-core.reward_binding_certificate.v0",
+  "title": "PF-Core Reward Binding Certificate",
+  "description": "Evidence pointer over a reward-binding decision. Independent of pf-core.certificate.v0 (frozen).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "certificate_id",
+    "trace_digest",
+    "reward_evidence_digest",
+    "environment_profile_digest",
+    "verifier_profile_digests",
+    "verification_result_digests",
+    "issuer",
+    "authority_ref",
+    "predicate_results",
+    "binding_safe",
+    "outcome",
+    "assumptions",
+    "checker",
+    "checker_version",
+    "proof_ref",
+    "source_commit",
+    "integrity_envelope",
+    "predicate_set"
+  ],
+  "properties": {
+    "schema_version": { "const": "pf-core.reward_binding_certificate.v0" },
+    "certificate_id": { "type": "string", "minLength": 1 },
+    "trace_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "reward_evidence_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "environment_profile_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "verifier_profile_digests": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    },
+    "verification_result_digests": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principal_id", "tenant_id"],
+      "properties": {
+        "principal_id": { "type": "string", "minLength": 1 },
+        "tenant_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "authority_ref": { "type": "string", "minLength": 1 },
+    "predicate_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "RewardBoundToTrace",
+        "VerifierConfigurationPinned",
+        "EvidenceChainClosed",
+        "RewardIssuerAuthorized"
+      ],
+      "properties": {
+        "RewardBoundToTrace": { "type": "boolean" },
+        "VerifierConfigurationPinned": { "type": "boolean" },
+        "EvidenceChainClosed": { "type": "boolean" },
+        "RewardIssuerAuthorized": { "type": "boolean" }
+      }
+    },
+    "binding_safe": { "type": "boolean" },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "safe",
+        "unsafe",
+        "indeterminate_invalid_input",
+        "indeterminate_missing_reference",
+        "indeterminate_untrusted_artifact",
+        "indeterminate_unsupported_version"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "failed_predicates": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "checker": { "type": "string", "minLength": 1 },
+    "checker_version": { "type": "string", "minLength": 1 },
+    "proof_ref": { "type": "string", "minLength": 1 },
+    "source_commit": { "type": "string", "minLength": 1 },
+    "integrity_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "digest"],
+      "properties": {
+        "alg": { "const": "sha256" },
+        "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "predicate_set": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "enum": [
+          "RewardBoundToTrace",
+          "VerifierConfigurationPinned",
+          "EvidenceChainClosed",
+          "RewardIssuerAuthorized"
+        ]
+      }
+    },
+    "claim_class": {
+      "type": "string",
+      "enum": [
+        "Lean-proved",
+        "Schema-guaranteed",
+        "Assumed",
+        "Operationally-checked",
+        "Organizational"
+      ]
+    },
+    "created_by": { "type": "string" }
+  }
+}
