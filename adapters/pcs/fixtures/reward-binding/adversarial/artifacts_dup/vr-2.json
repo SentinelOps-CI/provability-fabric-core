@@ -1,0 +1,9 @@
+{
+  "result_id": "vr-2",
+  "schema_version": "pcs.verification_result.v0",
+  "status": "pass",
+  "verifier_profile_ref": {
+    "digest": "001f51522834ff1dff03fecbc865432bbd7c6e8856befe7b80fee722d99d9fa3",
+    "id": "vp-1b"
+  }
+}
